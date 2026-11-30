@@ -1,0 +1,13 @@
+{
+  "max_sequence_length": 300,
+  "vocab_size": 25000,
+  "embedding_dim": 128,
+  "threshold": 0.5,
+  "classes": [
+    "REAL",
+    "FAKE"
+  ],
+  "model_type": "BiLSTM_Attention",
+  "test_accuracy": 1.0,
+  "test_f1": 1.0
+}

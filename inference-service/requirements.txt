@@ -1,0 +1,6 @@
+# Optional dependencies for real Deep Learning inference
+# Note: The system runs in deterministic Mock Mode if these are not installed or if model artifacts are missing.
+
+tensorflow-cpu>=2.15.0
+numpy>=1.23.0
+scikit-learn>=1.3.0
