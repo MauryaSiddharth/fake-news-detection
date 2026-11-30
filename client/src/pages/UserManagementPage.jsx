@@ -55,30 +55,30 @@ export default function UserManagementPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 pt-20 pb-12 px-4">
+    <div className="min-h-screen bg-[#09090b] text-gray-100 pt-20 pb-12 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
-          <Link to="/admin" className="flex items-center gap-1 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+          <Link to="/admin" className="flex items-center gap-1 text-sm text-brand-400 hover:text-brand-300 transition-colors">
             <ChevronLeft className="w-4 h-4" /> Admin Dashboard
           </Link>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
-              <Users className="w-6 h-6 text-cyan-400" />
+            <div className="p-2 bg-brand-500/10 rounded-lg border border-brand-500/20">
+              <Users className="w-6 h-6 text-brand-400" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">User Management</h1>
               <p className="text-sm text-gray-400">{users.length} registered users</p>
             </div>
           </div>
-          <button onClick={fetchUsers} disabled={loading} className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm transition-colors disabled:opacity-50">
+          <button onClick={fetchUsers} disabled={loading} className="flex items-center gap-2 px-4 py-2 bg-zinc-800/80 hover:bg-gray-700 border border-zinc-700/80 rounded-lg text-sm transition-colors disabled:opacity-50">
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} /> Refresh
           </button>
         </div>
         <div className="relative mb-6">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-          <input type="text" placeholder="Search by name or email..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-gray-900 border border-gray-700 rounded-lg text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors" />
+          <input type="text" placeholder="Search by name or email..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-zinc-900/70 border border-zinc-700/80 rounded-lg text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors" />
         </div>
         {error && (
           <div className="flex items-center gap-2 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 mb-6 text-sm">
@@ -90,10 +90,10 @@ export default function UserManagementPage() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 text-gray-500">{search ? "No users match your search." : "No users found."}</div>
         ) : (
-          <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+          <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-xl overflow-hidden">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-800 bg-gray-900/80">
+                <tr className="border-b border-zinc-800/80 bg-zinc-900/70/80">
                   <th className="text-left px-6 py-4 text-gray-400 font-medium">Name</th>
                   <th className="text-left px-6 py-4 text-gray-400 font-medium hidden md:table-cell">Email</th>
                   <th className="text-left px-6 py-4 text-gray-400 font-medium">Role</th>
@@ -103,10 +103,10 @@ export default function UserManagementPage() {
               </thead>
               <tbody>
                 {filtered.map((user, idx) => (
-                  <tr key={user._id} className={`border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors ${idx === filtered.length - 1 ? "border-b-0" : ""}`}>
+                  <tr key={user._id} className={`border-b border-zinc-800/80/50 hover:bg-zinc-800/80/30 transition-colors ${idx === filtered.length - 1 ? "border-b-0" : ""}`}>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-emerald-700 flex items-center justify-center text-white text-xs font-bold shrink-0">
                           {user.name?.[0]?.toUpperCase() || "?"}
                         </div>
                         <span className="font-medium text-gray-100">{user.name}</span>
@@ -114,7 +114,7 @@ export default function UserManagementPage() {
                     </td>
                     <td className="px-6 py-4 text-gray-400 hidden md:table-cell">{user.email}</td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${user.role === "admin" ? "bg-purple-500/15 text-purple-400 border border-purple-500/30" : "bg-gray-700/50 text-gray-300 border border-gray-700"}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${user.role === "admin" ? "bg-purple-500/15 text-purple-400 border border-purple-500/30" : "bg-gray-700/50 text-gray-300 border border-zinc-700/80"}`}>
                         {user.role === "admin" ? <Shield className="w-3 h-3" /> : <User className="w-3 h-3" />}
                         {user.role}
                       </span>
@@ -151,7 +151,7 @@ export default function UserManagementPage() {
             {updateError && <p className="text-red-400 text-xs">{updateError}</p>}
             <div className="flex gap-3 pt-2">
               <button onClick={() => setRoleModal(null)} disabled={updating} className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition-colors disabled:opacity-50">Cancel</button>
-              <button onClick={confirmRoleChange} disabled={updating} className="flex-1 px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+              <button onClick={confirmRoleChange} disabled={updating} className="flex-1 px-4 py-2 bg-brand-600 hover:bg-brand-500 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
                 {updating ? <LoadingSpinner size="sm" /> : null}Confirm
               </button>
             </div>
@@ -161,4 +161,5 @@ export default function UserManagementPage() {
     </div>
   );
 }
+
 

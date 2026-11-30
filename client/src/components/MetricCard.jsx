@@ -6,15 +6,20 @@ export const MetricCard = ({
   value,
   icon: Icon,
   trend,
-  color = 'blue',
+  color = 'brand',
   subtitle,
   className = '',
 }) => {
   const colorSchemes = {
-    blue: {
-      border: 'border-blue-500/20 hover:border-blue-500/40',
-      iconBg: 'bg-blue-500/10 text-blue-400',
-      glow: 'hover:shadow-blue-500/10',
+    brand: {
+      border: 'border-brand-500/20 hover:border-brand-500/40',
+      iconBg: 'bg-brand-500/10 text-brand-400',
+      glow: 'hover:shadow-brand-500/10',
+    },
+    neutral: {
+      border: 'border-zinc-800 hover:border-zinc-700',
+      iconBg: 'bg-zinc-800 text-zinc-300',
+      glow: 'hover:shadow-zinc-800/20',
     },
     emerald: {
       border: 'border-emerald-500/20 hover:border-emerald-500/40',
@@ -31,14 +36,19 @@ export const MetricCard = ({
       iconBg: 'bg-amber-500/10 text-amber-400',
       glow: 'hover:shadow-amber-500/10',
     },
+    blue: {
+      border: 'border-zinc-800 hover:border-zinc-700',
+      iconBg: 'bg-zinc-800 text-zinc-300',
+      glow: 'hover:shadow-zinc-800/20',
+    },
   };
 
-  const scheme = colorSchemes[color] || colorSchemes.blue;
+  const scheme = colorSchemes[color] || colorSchemes.brand;
 
   return (
     <div
       className={cn(
-        'bg-slate-900/70 backdrop-blur-sm border rounded-2xl p-6 transition-all duration-300 shadow-lg',
+        'bg-zinc-900/60 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-6 transition-all duration-300 hover:border-zinc-700 shadow-sm',
         scheme.border,
         scheme.glow,
         className

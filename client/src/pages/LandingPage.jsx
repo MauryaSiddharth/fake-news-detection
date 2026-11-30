@@ -32,7 +32,7 @@ export const LandingPage = () => {
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
             Fake News Detection Using{' '}
-            <span className="bg-gradient-to-r from-brand-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-300 via-emerald-200 to-zinc-100 bg-clip-text text-transparent">
               Deep Learning
             </span>
           </h1>
@@ -204,7 +204,7 @@ export const LandingPage = () => {
             <p className="text-[10px] text-slate-500">Cloud Storage</p>
           </div>
           <div className="p-4 bg-slate-900/60 border border-slate-800/80 rounded-xl space-y-2">
-            <Globe size={24} className="mx-auto text-blue-400" />
+            <Globe size={24} className="mx-auto text-brand-400" />
             <p className="text-xs font-bold text-white">React & Vite</p>
             <p className="text-[10px] text-slate-500">Modern Frontend</p>
           </div>

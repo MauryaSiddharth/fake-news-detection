@@ -143,7 +143,7 @@ export const UserDashboard = () => {
           title="Total Analyzed"
           value={stats?.total || 0}
           icon={FileText}
-          color="blue"
+          color="neutral"
           subtitle="Processed submissions"
         />
         <MetricCard

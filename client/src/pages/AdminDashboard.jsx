@@ -115,7 +115,7 @@ export const AdminDashboard = () => {
           title="Total Users"
           value={totals.users || 0}
           icon={Users}
-          color="blue"
+          color="neutral"
           subtitle="Registered accounts"
         />
         <MetricCard
@@ -286,7 +286,7 @@ export const AdminDashboard = () => {
               to="/admin/users"
               className="p-5 bg-slate-950/80 hover:bg-slate-950 border border-slate-800/80 hover:border-brand-500/40 rounded-2xl transition-all space-y-2 group"
             >
-              <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 w-fit">
+              <div className="p-2.5 rounded-xl bg-zinc-800 text-zinc-300 w-fit">
                 <Users size={20} />
               </div>
               <h4 className="text-sm font-bold text-white group-hover:text-brand-400 transition-colors">

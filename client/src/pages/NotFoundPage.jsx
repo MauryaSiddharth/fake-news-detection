@@ -3,13 +3,13 @@ import { Home, AlertTriangle } from "lucide-react";
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#09090b] flex items-center justify-center px-4">
       <div className="text-center max-w-md">
         <div className="relative mb-8">
-          <div className="text-[8rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-cyan-400 to-blue-600 leading-none select-none">
+          <div className="text-[8rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-brand-400 to-emerald-600 leading-none select-none">
             404
           </div>
-          <div className="absolute inset-0 text-[8rem] font-black text-cyan-500/10 blur-2xl leading-none select-none">
+          <div className="absolute inset-0 text-[8rem] font-black text-brand-500/10 blur-2xl leading-none select-none">
             404
           </div>
         </div>
@@ -27,7 +27,7 @@ export default function NotFoundPage() {
 
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-medium transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium transition-colors"
         >
           <Home className="w-4 h-4" />
           Back to Home
@@ -36,3 +36,4 @@ export default function NotFoundPage() {
     </div>
   );
 }
+

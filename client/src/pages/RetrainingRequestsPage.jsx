@@ -60,10 +60,10 @@ export default function RetrainingRequestsPage() {
   const counts = ALL_STATUSES.reduce((acc, s) => { acc[s] = requests.filter((r) => r.status === s).length; return acc; }, {});
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 pt-20 pb-12 px-4">
+    <div className="min-h-screen bg-[#09090b] text-gray-100 pt-20 pb-12 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
-          <Link to="/admin" className="flex items-center gap-1 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+          <Link to="/admin" className="flex items-center gap-1 text-sm text-brand-400 hover:text-brand-300 transition-colors">
             <ChevronLeft className="w-4 h-4" /> Admin Dashboard
           </Link>
         </div>
@@ -77,7 +77,7 @@ export default function RetrainingRequestsPage() {
               <p className="text-sm text-gray-400">{requests.length} total requests</p>
             </div>
           </div>
-          <button onClick={fetchRequests} disabled={loading} className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm transition-colors disabled:opacity-50">
+          <button onClick={fetchRequests} disabled={loading} className="flex items-center gap-2 px-4 py-2 bg-zinc-800/80 hover:bg-gray-700 border border-zinc-700/80 rounded-lg text-sm transition-colors disabled:opacity-50">
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} /> Refresh
           </button>
         </div>
@@ -86,7 +86,7 @@ export default function RetrainingRequestsPage() {
             const cfg = STATUS_CONFIG[s];
             const Icon = cfg.icon;
             return (
-              <button key={s} onClick={() => setStatusFilter(statusFilter === s ? "all" : s)} className={`p-4 rounded-xl border transition-all text-left ${statusFilter === s ? cfg.bg : "bg-gray-900 border-gray-800 hover:border-gray-700"}`}>
+              <button key={s} onClick={() => setStatusFilter(statusFilter === s ? "all" : s)} className={`p-4 rounded-xl border transition-all text-left ${statusFilter === s ? cfg.bg : "bg-zinc-900/70 border-zinc-800/80 hover:border-zinc-700/80"}`}>
                 <div className="flex items-center gap-2 mb-2">
                   <Icon className={`w-4 h-4 ${cfg.color}`} />
                   <span className="text-xs text-gray-400 capitalize">{cfg.label}</span>
@@ -103,7 +103,7 @@ export default function RetrainingRequestsPage() {
         )}
         <div className="flex flex-wrap gap-2 mb-5">
           {["all", ...ALL_STATUSES].map((s) => (
-            <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${statusFilter === s ? "bg-cyan-600 text-white" : "bg-gray-800 text-gray-400 hover:bg-gray-700"}`}>
+            <button key={s} onClick={() => setStatusFilter(s)} className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${statusFilter === s ? "bg-brand-600 text-white" : "bg-zinc-800/80 text-gray-400 hover:bg-gray-700"}`}>
               {s === "all" ? `All (${requests.length})` : `${STATUS_CONFIG[s].label} (${counts[s]})`}
             </button>
           ))}
@@ -118,7 +118,7 @@ export default function RetrainingRequestsPage() {
               const cfg = STATUS_CONFIG[req.status] || STATUS_CONFIG.pending;
               const Icon = cfg.icon;
               return (
-                <div key={req._id} className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-gray-700 transition-colors">
+                <div key={req._id} className="bg-zinc-900/70 border border-zinc-800/80 rounded-xl p-5 hover:border-zinc-700/80 transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-2">
@@ -132,9 +132,9 @@ export default function RetrainingRequestsPage() {
                         <span className="text-gray-500 font-normal ml-2 text-xs">{req.userId?.email || req.userEmail || ""}</span>
                       </p>
                       <p className="text-sm text-gray-400 leading-relaxed">{req.reason || req.description || "No reason provided."}</p>
-                      {req.articleId && <p className="text-xs text-cyan-400/70 mt-2">Article ID: {req.articleId}</p>}
+                      {req.articleId && <p className="text-xs text-brand-400/70 mt-2">Article ID: {req.articleId}</p>}
                       {req.adminNote && (
-                        <div className="mt-3 p-3 bg-gray-800 rounded-lg text-xs text-gray-300">
+                        <div className="mt-3 p-3 bg-zinc-800/80 rounded-lg text-xs text-gray-300">
                           <span className="text-gray-500 mr-1">Admin note:</span>{req.adminNote}
                         </div>
                       )}
@@ -151,7 +151,7 @@ export default function RetrainingRequestsPage() {
         <Modal isOpen={!!updateModal} onClose={() => !updating && setUpdateModal(null)} title="Update Request Status">
           <div className="space-y-4">
             <p className="text-sm text-gray-400">Submitted by <span className="text-white font-medium">{updateModal.request.userId?.name || updateModal.request.userName || "Unknown"}</span></p>
-            <p className="text-sm text-gray-300 bg-gray-800 rounded-lg p-3 leading-relaxed">{updateModal.request.reason || updateModal.request.description || "No reason provided."}</p>
+            <p className="text-sm text-gray-300 bg-zinc-800/80 rounded-lg p-3 leading-relaxed">{updateModal.request.reason || updateModal.request.description || "No reason provided."}</p>
             <div>
               <label className="text-xs text-gray-400 mb-2 block">New Status</label>
               <div className="grid grid-cols-2 gap-2">
@@ -159,7 +159,7 @@ export default function RetrainingRequestsPage() {
                   const cfg = STATUS_CONFIG[s];
                   const Icon = cfg.icon;
                   return (
-                    <button key={s} onClick={() => setNewStatus(s)} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border text-sm transition-all ${newStatus === s ? cfg.bg + " " + cfg.color : "bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-600"}`}>
+                    <button key={s} onClick={() => setNewStatus(s)} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border text-sm transition-all ${newStatus === s ? cfg.bg + " " + cfg.color : "bg-zinc-800/80 border-zinc-700/80 text-gray-400 hover:border-gray-600"}`}>
                       <Icon className="w-4 h-4" />{cfg.label}
                     </button>
                   );
@@ -169,7 +169,7 @@ export default function RetrainingRequestsPage() {
             {updateError && <p className="text-red-400 text-xs">{updateError}</p>}
             <div className="flex gap-3 pt-2">
               <button onClick={() => setUpdateModal(null)} disabled={updating} className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm transition-colors disabled:opacity-50">Cancel</button>
-              <button onClick={handleUpdate} disabled={updating || newStatus === updateModal.request.status} className="flex-1 px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+              <button onClick={handleUpdate} disabled={updating || newStatus === updateModal.request.status} className="flex-1 px-4 py-2 bg-brand-600 hover:bg-brand-500 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
                 {updating ? <LoadingSpinner size="sm" /> : null}Save
               </button>
             </div>
@@ -179,4 +179,5 @@ export default function RetrainingRequestsPage() {
     </div>
   );
 }
+
 
