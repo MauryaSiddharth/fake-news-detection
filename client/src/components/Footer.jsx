@@ -15,7 +15,7 @@ export const Footer = () => {
               </span>
             </div>
             <p className="text-slate-400 text-xs leading-relaxed max-w-md">
-              A comprehensive deep learning and source-intelligence system developed for the B.Tech Computer Science Final Year Project. Combines Keras BiLSTM + Attention sequence modeling, domain credibility registry, and ClaimReview verification.
+              A comprehensive deep learning and source-intelligence system . Combines Keras BiLSTM + Attention sequence modeling, domain credibility registry, and ClaimReview verification.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-[11px] text-slate-300">
@@ -54,10 +54,8 @@ export const Footer = () => {
         </div>
 
         <div className="pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-          <p>© {new Date().getFullYear()} Fake News Detection Using Deep Learning. B.Tech Engineering Project.</p>
-          <p className="text-slate-400">
-            For academic and research evaluation. Outputs represent probabilistic guidance.
-          </p>
+          <p>© {new Date().getFullYear()} Fake News Detection Using Deep Learning. </p>
+          
         </div>
       </div>
     </footer>
